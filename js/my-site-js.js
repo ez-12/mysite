@@ -6,13 +6,26 @@ const couesers =
   {codes: "CS102", names: "자바 입문", credits: 3, days: "화", times: "09:00 ~ 12:00", capacities: 30},
   {codes: "DB201", names: "데이터 베이스", credits: 2, days: "수", times: "13:00 ~ 15:00", capacities: 25},
   {codes: "CS103", names: "알고리즘 기초", credits:2, days: "목", times: "13:00 ~ 15:00", capacities: 25},
-]
+];
 
 const sumCredits = (list) => list.reduce((sum, c) => sum + c.credits, 0);
 
-const cell = (text) => `<td>${text}</td>`
+const cell = (text) => `<td>${text}</td>`;
 
-const renderHead = () => `<thead><tr><thclass="top" colspan="7">수강 과목 데이터</th></tr><tr>${cell{text}}`
+const renderHead = () => `<thead><tr><th class="top" colspan="7">수강 과목 데이터</th></tr><tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead>}`;
+
+const renderRow = ({ code, title, credit, day, time, capacity }, i) =>
+{
+  let rowHtml = `<tr>${cell(code)}${cell(title)}<td class="tds">${credit}</td>${cell(day)}`;
+  if (i % 2 === 0)
+  {
+    rowHtml = rowHtml + `<td rowspan="2" class="tds">${time}</td>`;
+  }
+  rowHtml = rowHtml + `<td class="tds">${capacity}</td>`
+  rowHtml = rowHtml + `<td class="tds"><form action="https://httpbin.org/post" method="post" class"forms">`;
+  rowHtml = rowHtml + `<input type="hidden" name="course" value="${code}">`;
+  return rowHtml + "<button>신청</button></form></td></tr>";
+};
 
 //
 function tables()

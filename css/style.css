@@ -276,6 +276,16 @@ aside h4
     overflow: hidden;
 }
 
+.tds
+{
+    text-align: center;
+}
+
+.forms
+{
+    margin: 0 auto;
+}
+
 .tfa
 {
     text-align: center;
