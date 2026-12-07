@@ -312,6 +312,21 @@ footer
     background-color: #f3efe6;
     border: 2px solid #d1c7b7;
     text-align: right;
+    
+    display: flex;
+    justify-content: space-between;
+    
+}
+
+.link
+{
+    margin-right: 3px;
+}
+
+#visit
+{
+    font-size: 0.875rem;
+    margin: 18px 0px 18px 3px;
 }
 
 @media (max-width: 599px)
