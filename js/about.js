@@ -1,9 +1,5 @@
 const like = document.querySelector("#liked");
 const hate = document.querySelector("#hated");
-const likeInput = document.querySelector ("#like");
-const hateInput = document.querySelector ("#hate");
-
-
 
 const texts = (text) => `<li>${text}</li>`
 

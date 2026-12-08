@@ -11,6 +11,7 @@ const state =
   [
     {likes: "코딩", hates: "토마토"},
     {likes: "게임", hates: "예의없음"},
+    
   ],
   tmis:
   [
