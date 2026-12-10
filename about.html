@@ -36,41 +36,42 @@
                     
                             <ol id="lh">
                                 <li class="l">L 
-                                    <ul id="liked"></ul>
+                                    <ul id="likes"></ul>
                                 </li>
 
                                 <li class="h">H
-                                    <ul id="hated"></ul>
+                                    <ul id="hates"></ul>
                                 </li>
                             </ol>
                         </section>
 
                         <section class="tmi">
                             <h3>TMI</h3>
-                            <ul id="tmi"></ul>
+                            <ul id="tmis"></ul>
                         </section>
                     </div>
                 </div>
 
                 <div class="split">
                     <section class="myst">
-                        <H3>추가하기</H3>
-                        <div class="additional" id="additional">
-                            <p>
+                        <h3>추가하기</h3>
+                        <form class="additional" id="additional">
+                            <p class="nomargin">
                                 <label>좋아하는것</label>
-                                <input type="text" id="like">
+                                <input type="text" id="like" name="likes">
                             </p>
-                            <p>
+                            <p class="nomargin">
                                 <label>싫어하는것</label>
-                                <input type="text" id="hate">
+                                <input type="text" id="hate" name="hates">
                             </p>
-                        </div>
-                        <div class="additional">
-                            <p>
+                            <p class="nomargin">
                                 <label>TMI</label>
-                                <input type="text" id="tmis">
+                                <input type="text" id="tmi" name="tmis">
                             </p>
-                        </div>
+                            <p class="margin">
+                                <button class="btn">보내기</button>
+                            </p>
+                        </form>
                     </section>
 
                     <aside  id="call">
@@ -108,7 +109,7 @@
                                 <textarea placeholder="내용을 입력하세요." id="memo" name="memo" rows="4"></textarea>
                             </p>
                             <p>
-                                <button type="submit">보내기</button>
+                                <button type="submit" class="btn">보내기</button>
                             </p>
                         </form>
                     </aside>
@@ -124,6 +125,6 @@
 
     <script src="js/data.js"></script>
     <script src="js/about.js"></script>
-    <script src="js/visit.js"></script>
+    <script src="js/local.js"></script>
 </body>
 </html>

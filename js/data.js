@@ -7,14 +7,20 @@ const state =
     {codes: "DB201", names: "데이터 베이스", credits: 2, days: "수", times: "13:00 ~ 15:00", capacities: 25},
     {codes: "CS103", names: "알고리즘 기초", credits:2, days: "목", times: "13:00 ~ 15:00", capacities: 25},
   ],
-  lh:
+
+  likes:
   [
-    {likes: "코딩", hates: "토마토"},
-    {likes: "게임", hates: "예의없음"},
+    {value: "코딩"},
+    {value: "게임"},
     
+  ],
+  hates:
+  [
+     {value: "토마토"},
+     {value: "예의없음"},
   ],
   tmis:
   [
-    {tmi: "MBTI : INTP"},
-  ]
+    {value: "MBTI : INTP"},
+  ],
 }

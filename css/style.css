@@ -84,6 +84,7 @@ ul.move-page
 {
     display: flex;
     justify-content: space-between;
+    gap: 16px;
 }
 
 .call
@@ -128,6 +129,8 @@ ul.move-page
     border-radius: 8px;
     max-width: 500%;
     width: 50%;
+    max-height: 500%;
+    height: 50%;
 }
 
 .my h2
@@ -186,10 +189,15 @@ aside h4
 
 .additional
 {
-    padding: 12px 12px;
+    padding: 12px;
 }
 
-.additional p
+.margin
+{
+    margin-top: 5px;
+}
+
+.nomargin
 {
     margin: 0 auto;
 }
@@ -213,7 +221,7 @@ aside h4
 
 .tel
 {
-    padding: 12px 12px;
+    padding: 12px;
 }
 
 .tel p
@@ -238,7 +246,7 @@ aside h4
     font: inherit;
 }
 
-.tel button
+.btn
 {
     padding: 8px 16px;
     background-color: #a35c43;
@@ -248,7 +256,7 @@ aside h4
     border-radius: 4px;
 }
 
-.tel button:hover
+.btn:hover
 {
     background-color: #ac674d;
     text-decoration: underline;

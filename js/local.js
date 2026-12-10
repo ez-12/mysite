@@ -6,4 +6,7 @@ localStorage.setItem("visits", count);
 
 const visitCount = document.querySelector("#visit");
 
-visitCount.textContent = `방문 ${visitText}번째`;
+visitCount.textContent = `방문 ${count}번째`;
+
+//
+
