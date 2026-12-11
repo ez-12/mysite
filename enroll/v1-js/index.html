@@ -21,12 +21,51 @@
                 </ul>
             </nav>
         </header>
-
+        <div class="call">
+            <a href="../../about-me/about.html#call">연락하러 가기</a>
+        </div>
         <main>
-            <div class="call">
-                <a href="../../about-me/about.html#call">연락하러 가기</a>
-            </div>
+            <section class="panel courses">
+                <h2>개설 과목</h2>
+                <p id="countdown"></p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>과목</th>
+                            <th>학점</th>
+                            <th>시간</th>
+                            <th>신청 / 정원</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="course-body"></tbody>
+                </table>
+            </section>
+            <section class="panel cart">
+                <h2>담은 과목</h2>
+                <ul id="cart-list"></ul>
+                <p id="cart-total"></p>
+                <p id="message"></p>
+                <label class="practice">
+                    <input type="checkbox" id="fail-mode">저장 실패 연습
+                </label>
+            </section>
         </main>
+        <section class="panel apply">
+            <h2>신청서</h2>
+            <form id="addr-form">
+                <input id="addr-keyword" placeholder="도로명 · 건물 이름">
+                <button>주소 찾기</button>
+            </form>
+            <ul id="addr-list"></ul>
+            <form id="apply-form">
+                <p>교재 받을 주소: <b id="addr-picked">위에서 찾아 고른다</b></p>
+                <input id="apply-detail" placeholder="상세 주소 (동 · 호수)">
+                <input id="apply-name" placeholder="이름" required>
+                <button>신청서 보내기</button>
+            </form>
+            <p id="apply-result"></p>
+        </section>
     </div>
 
     <footer>
@@ -34,6 +73,7 @@
         <p class="link">&copy; <a href="https://www.naver.com/" target="_blank">이지성</a></p>
     </footer>
 
-    <script src="../../about-me/js/local.js"></script>
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="../../about-me/js/local.js"></script>
 </body>
 </html>
