@@ -1,21 +1,10 @@
 import { state } from "./data.js";
+import { value, loadItems, saveItems } from "./local.js";
 
 const like = document.querySelector("#like");
 const hate = document.querySelector("#hate");
 const tmi = document.querySelector("#tmi");
 const additional = document.querySelector("#additional");
-
-const value = (obj) =>
-    Object
-    .keys(obj)
-    .filter
-    (
-        (key) =>
-        {
-            const arr = obj[key];
-            return Array.isArray(arr) && arr.length > 0 && "value" in arr[0];
-        }
-    );
 
 const self = (tag, texts) =>
 {
@@ -46,11 +35,17 @@ const renderAll = () =>
     );
 };
 
+const loaded = loadItems(state);
+value(state).forEach((key) =>
+{
+    state[key] = loaded[key];
+});
+
 renderAll();
 
 additional?.addEventListener
 (
-    "submit", (e) => 
+    "submit", (e) =>
     {
         e.preventDefault();
 
@@ -61,21 +56,29 @@ additional?.addEventListener
             tmis: tmi
         };
 
+        let changed = false;
+
         value(state)
         .forEach
         (
             (key) =>
             {
-                const input = inputs[key] ?? document.querySelector(`${key}`);
+                const input = inputs[key] ?? document.querySelector(`#${key}`);
                 const val = input?.value.trim() ?? "";
 
                 if (val)
                 {
-                    state[key] = [...state[key], {value: val}];
+                    state[key] = [...state[key], { value: val }];
                     if (input) input.value = "";
+                    changed = true;
                 }
             }
         );
-        renderAll();
+
+        if (changed)
+        {
+            saveItems(state);
+            renderAll();
+        }
     }
 );
