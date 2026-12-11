@@ -1,3 +1,5 @@
+import { state } from "./data.js";
+
 const like = document.querySelector("#like");
 const hate = document.querySelector("#hate");
 const tmi = document.querySelector("#tmi");

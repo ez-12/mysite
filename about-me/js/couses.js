@@ -1,3 +1,5 @@
+import { state } from "./data.js";
+
 const headers = ["과목코드", "과목명", "학점", "요일", "시간", "정원", "신청"];
 
 
