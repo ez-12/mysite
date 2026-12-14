@@ -1,79 +1,66 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>개설 과목</title>
-    <link rel="stylesheet" href="css/enroll.css">
-    <link rel="icon" href="../../about-me/images/favicon.png">
+  <meta charset="UTF-8">
+  <title>수강신청</title>
+  <link rel="stylesheet" href="css/enroll.css">
 </head>
-
 <body>
-    <div class="wrap">
-        <header>
-            <h1>이지성의 자기소개</h1>
-            <nav>
-                <ul class="move-page">
-                    <li class="move"><a href="../../about-me/index.html">처음</a></li>
-                    <li class="move"><a href="../../about-me/about.html">자기소개</a></li>
-                    <li class="move"><a href="../../about-me/courses.html">수강 과목</a></li>
-                    <li class="move"><a href="index.html">개설 과목</a></li>
-                </ul>
-            </nav>
-        </header>
-        <div class="call">
-            <a href="../../about-me/about.html#call">연락하러 가기</a>
-        </div>
-        <main>
-            <section class="panel courses">
-                <h2>개설 과목</h2>
-                <p id="countdown"></p>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>과목</th>
-                            <th>학점</th>
-                            <th>시간</th>
-                            <th>신청 / 정원</th>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    <tbody id="course-body"></tbody>
-                </table>
-            </section>
-            <section class="panel cart">
-                <h2>담은 과목</h2>
-                <ul id="cart-list"></ul>
-                <p id="cart-total"></p>
-                <p id="message"></p>
-                <label class="practice">
-                    <input type="checkbox" id="fail-mode">저장 실패 연습
-                </label>
-            </section>
-        </main>
-        <section class="panel apply">
-            <h2>신청서</h2>
-            <form id="addr-form">
-                <input id="addr-keyword" placeholder="도로명 · 건물 이름">
-                <button>주소 찾기</button>
-            </form>
-            <ul id="addr-list"></ul>
-            <form id="apply-form">
-                <p>교재 받을 주소: <b id="addr-picked">위에서 찾아 고른다</b></p>
-                <input id="apply-detail" placeholder="상세 주소 (동 · 호수)">
-                <input id="apply-name" placeholder="이름" required>
-                <button>신청서 보내기</button>
-            </form>
-            <p id="apply-result"></p>
-        </section>
-    </div>
-
-    <footer>
-        <p id="visit"></p>
-        <p class="link">&copy; <a href="https://www.naver.com/" target="_blank">이지성</a></p>
-    </footer>
-
-    <script type="module" src="js/app.js"></script>
-    <script type="module" src="../../about-me/js/local.js"></script>
+  <header>
+    <h1>수강신청</h1>
+    <a href="../../about-me/index.html">이지성의 사이트로</a>
+  </header>
+  <main>
+    <section class="panel courses">
+      <h2>개설 과목</h2>
+      <p id="countdown"></p>
+      <input id="search" placeholder="과목 이름으로 찾기">
+      <table>
+        <thead>
+          <tr><th>과목</th><th>학점</th><th>시간</th><th>신청 / 정원</th><th></th></tr>
+        </thead>
+        <tbody id="course-body"></tbody>
+      </table>
+    </section>
+    <section class="panel cart">
+      <h2>담은 과목</h2>
+      <ul id="cart-list"></ul>
+      <p id="cart-total"></p>
+      <p id="message"></p>
+      <label class="practice">
+        <input type="checkbox" id="fail-mode">
+        저장 실패 연습
+      </label>
+    </section>
+  </main>
+  <section class="panel week">
+    <h2>내 시간표</h2>
+    <div id="timetable"></div>
+  </section>
+  <section class="panel apply">
+    <h2>신청서</h2>
+    <form id="addr-form">
+      <input id="addr-keyword" placeholder="도로명 · 건물 이름">
+      <button>주소 찾기</button>
+    </form>
+    <ul id="addr-list"></ul>
+    <form id="apply-form">
+      <p>교재 받을 주소: <b id="addr-picked">위에서 찾아 고른다</b></p>
+      <input id="apply-detail" placeholder="상세 주소 (동 · 호수)">
+      <input id="apply-name" placeholder="이름" required>
+      <button>신청서 보내기</button>
+    </form>
+    <label class="practice">
+      서버 응답 연습
+      <select id="post-mode">
+        <option value="post">정상 (200)</option>
+        <option value="status/400">400</option>
+        <option value="status/409">409</option>
+        <option value="status/500">500</option>
+      </select>
+    </label>
+    <p id="apply-result"></p>
+  </section>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
