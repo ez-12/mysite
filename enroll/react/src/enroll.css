@@ -1,0 +1,151 @@
+body {
+  font-family: "Noto Sans KR", sans-serif;
+  margin: 0;
+  color: #222;
+}
+header {
+  background: #2c3e50;
+  color: #fff;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+header a {
+  color: #fff;
+}
+main {
+  display: flex;
+  gap: 24px;
+  padding: 16px 24px;
+  align-items: flex-start;
+}
+.panel h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.courses {
+  flex: 2;
+}
+.cart {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th, td {
+  border: 1px solid #ccc;
+  padding: 6px 8px;
+  font-size: 14px;
+}
+th {
+  background: #f3f5f7;
+}
+.num {
+  text-align: right;
+}
+button {
+  padding: 3px 10px;
+  cursor: pointer;
+}
+.cart ul {
+  padding-left: 18px;
+}
+.cart li {
+  margin: 6px 0;
+}
+.empty {
+  color: #999;
+}
+.full {
+  color: #999;
+}
+#message {
+  min-height: 24px;
+  margin: 8px 0 0;
+  font-weight: bold;
+}
+#message.error {
+  color: crimson;
+}
+#message.ok {
+  color: #0e7c66;
+}
+#countdown {
+  margin: 0 0 8px;
+  font-weight: bold;
+  color: #b35c00;
+}
+.practice {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #666;
+}
+.load-error {
+  color: crimson;
+  font-weight: bold;
+}
+.apply {
+  margin: 0 24px 24px;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+.apply input {
+  padding: 6px 8px;
+  margin: 4px 6px 4px 0;
+}
+#addr-list li {
+  cursor: pointer;
+  margin: 4px 0;
+}
+.apply .ok {
+  color: #0e7c66;
+  font-weight: bold;
+}
+.apply .error {
+  color: crimson;
+  font-weight: bold;
+}
+#search {
+  padding: 6px 8px;
+  margin: 0 0 8px;
+  width: 240px;
+}
+.clash {
+  color: #b35c00;
+  font-size: 12px;
+  font-weight: bold;
+}
+.week {
+  margin: 0 24px 16px;
+}
+#timetable {
+  display: flex;
+  gap: 8px;
+}
+.day {
+  flex: 1;
+  min-height: 90px;
+  padding: 6px;
+  background: #f3f5f7;
+}
+.day h3 {
+  margin: 0 0 6px;
+  text-align: center;
+}
+.slot {
+  margin-bottom: 6px;
+  padding: 4px 6px;
+  font-size: 12px;
+  background: #e3eefa;
+}
