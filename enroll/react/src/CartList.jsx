@@ -3,14 +3,17 @@ import { state } from "./Table.jsx";
 
 function CartList()
 {
-    const picked = courses.filter((u) => state.cart.includes(u.code));
-
     return(
         <>
             {
-                picked.length === 0 ?
+                state.cart.length === 0 ?
                 <li className="empty">담은 과목이 없습니다</li> :
-                picked
+                courses
+                .filter
+                (
+                    (u) =>
+                    state.cart.includes(u.code)
+                )
                 .map
                 (
                     (u) => 
