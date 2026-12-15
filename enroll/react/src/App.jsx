@@ -1,3 +1,6 @@
+import Table from "./Table.jsx";
+import CartList from "./CartList.jsx";
+
 function App()
 {
     return<div>
@@ -14,12 +17,12 @@ function App()
                 <thead>
                     <tr><th>과목</th><th>학점</th><th>시간</th><th>신청 / 정원</th><th></th></tr>
                 </thead>
-                <tbody id="course-body"></tbody>
+                <tbody id="course-body"><Table /></tbody>
             </table>
         </section>
         <section className="panel cart">
             <h2>담은 과목</h2>
-            <ul id="cart-list"></ul>
+            <ul id="cart-list"><CartList /></ul>
             <p id="cart-total"></p>
             <p id="message"></p>
             <label className="practice">
