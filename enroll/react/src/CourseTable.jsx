@@ -1,12 +1,7 @@
 import courses from "./data/courses.json";
 import CourseRow from "./CourseRow.jsx";
 
-export const state =
-{
-  cart: ["DB201", "GE101"],
-};
-
-function CourseTable()
+function CourseTable({state})
 {
     return(
         <table>

@@ -1,10 +1,8 @@
 import courses from "./data/courses.json";
-import { state } from "./CourseTable.jsx";
 
-const picked = courses.filter((c) => state.cart.includes(c.code));
-
-function CartLIst()
+function CartLIst({state})
 {
+    const picked = courses.filter((c) => state.cart.includes(c.code));
     return(
         <>
         <ul id="cart-list">
@@ -26,12 +24,12 @@ function CartLIst()
     )
 }
 
-function CartPanel()
+function CartPanel({state})
 {
     return(
         <section className="panel cart">
             <h2>담은 과목</h2>
-            <CartLIst />
+            <CartLIst state={state}/>
             <p id="message"></p>
             <label className="practice">
             <input type="checkbox" id="fail-mode" />
