@@ -1,18 +1,11 @@
-import courses from "./data/courses.json";
-
-export const state =
-{
-  cart: ["DB201", "GE101"],
-};
-
 const isFull = (c) => c.enrolled >= c.capacity;
 
-function Table()
+function CourseRow({course, state})
 {
     return(
-        <>
+        <tbody id="course-body">
             {
-                courses
+                course
                 .map
                 (
                     (u) =>
@@ -30,8 +23,8 @@ function Table()
                     }
                 )
             }
-        </>
+        </tbody>
     );
 }
 
-export default Table;
+export default CourseRow;
