@@ -2,6 +2,11 @@ import Header from "./Header.jsx";
 import CourseTable from "./CourseTable.jsx";
 import CartPanel from "./CartPanel.jsx";
 
+const state =
+{
+  cart: ["DB201", "GE101"],
+};
+
 function App()
 {
     return<>
@@ -11,9 +16,9 @@ function App()
             <h2>개설 과목</h2>
             <p id="countdown"></p>
             <input id="search" placeholder="과목 이름으로 찾기" />
-            <CourseTable />
+            <CourseTable state={state}/>
         </section>
-        <CartPanel />
+        <CartPanel state={state}/>
   </main>
   </>
 }
