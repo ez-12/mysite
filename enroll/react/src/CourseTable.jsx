@@ -1,16 +1,21 @@
-import courses from "./data/courses.json";
 import CourseRow from "./CourseRow.jsx";
 
-function CourseTable({state})
+function CourseTable({ courses, cart, onAdd })
 {
-    return(
-        <table>
-            <thead>
-                <tr><th>과목</th><th>학점</th><th>시간</th><th>신청 / 정원</th><th></th></tr>
-            </thead>
-            <CourseRow course={courses} state={state}/>
-        </table>
-    );
+  return (
+    <table>
+      <thead>
+        <tr>
+          <th>과목</th>
+          <th>학점</th>
+          <th>시간</th>
+          <th>신청 / 정원</th>
+          <th></th>
+        </tr>
+      </thead>
+      <CourseRow course={courses} cart={cart} onAdd={onAdd} />
+    </table>
+  );
 }
 
 export default CourseTable;
