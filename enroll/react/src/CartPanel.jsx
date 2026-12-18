@@ -1,9 +1,8 @@
-import courses from "./data/courses.json";
+import { MAX_CREDIT } from "./App";
 
-function CartLIst({ cart, onRemove })
+function CartList({ picked, onRemove })
 {
-  const picked = courses.filter((c) => cart.includes(c.code));
-
+  const total = picked.reduce((acc, c)=> acc + Number(c.credit), 0)
   return (
     <>
       <ul id="cart-list">
@@ -12,11 +11,12 @@ function CartLIst({ cart, onRemove })
           <li className="empty">담은 과목이 없습니다</li>
         ) :
         (
-          picked.map
+          picked
+          .map
           (
             (u) =>
             (
-                <li key={u.code}> {u.title} ({u.credit}학점){" "}
+                <li key={u.code}> {u.title} ({u.credit}학점)
                     <button data-code={u.code} onClick={() => onRemove?.(u.code)}>
                         빼기
                     </button>
@@ -25,18 +25,18 @@ function CartLIst({ cart, onRemove })
         )
         )}
       </ul>
-      <p id="cart-total">{picked.length}과목</p>
+      <p id="cart-total">{picked.length}과목 {total} / {MAX_CREDIT}학점</p>
     </>
   );
 }
 
-function CartPanel({ cart, onRemove })
+function CartPanel({ onRemove, showMessage, picked })
 {
   return (
     <section className="panel cart">
       <h2>담은 과목</h2>
-      <CartLIst cart={cart} onRemove={onRemove} />
-      <p id="message"></p>
+      <CartList onRemove={onRemove} picked={picked}/>
+      <p id="message" className={showMessage.kind}>{showMessage.text}</p>
       <label className="practice">
         <input type="checkbox" id="fail-mode" />
         저장 실패 연습

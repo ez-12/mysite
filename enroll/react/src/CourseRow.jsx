@@ -1,6 +1,6 @@
 const isFull = (c) => c.enrolled >= c.capacity;
 
-function CourseRow({ course, cart, onAdd })
+function CourseRow({ course, cart, clashWith, onAdd })
 {
   return (
     <tbody id="course-body">
@@ -11,12 +11,15 @@ function CourseRow({ course, cart, onAdd })
         {
             const inCart = cart.includes(u.code);
             const label = inCart ? "담음" : isFull(u) ? "마감" : "담기";
+            const clash = !inCart && clashWith(u);
+            const tag = clash ? <span className="clash">겹침</span> : "";
+            
 
             return (
             <tr key={u.code}>
                 <td>{u.title}</td>
                 <td className="num">{u.credit}</td>
-                <td>{u.day} {u.start}-{u.end}</td>
+                <td>{u.day} {u.start}-{u.end}{tag}</td>
                 <td className="num">{u.enrolled} / {u.capacity}</td>
                 <td>
                     <button data-code={u.code} disabled={inCart || isFull(u)} onClick={() => onAdd(u.code)}>
