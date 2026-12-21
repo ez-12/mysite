@@ -1,18 +1,52 @@
-import courses from "./data/courses.json";
 import Header from "./Header.jsx";
 import CourseTable from "./CourseTable.jsx";
 import CartPanel from "./CartPanel.jsx";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import CourseName from "./CourseName.jsx";
 
 export const MAX_CREDIT = 18;
 
 function App()
 {
-  const sumCredits = (list) => list.reduce((acc, c) => acc + c.credit, 0);
-
+  const [courses, setCourses] = useState([]);
   const [cart, setCart] = useState([]);
   const [showMessage, setShowMessage] = useState({text: "", kind: ""});
- 
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+
+  useEffect
+  (
+    () =>
+    {
+      async function load()
+      {
+        try
+        {
+          const response = await fetch("data/courses.json");
+          
+          if (!response.ok)
+          {
+            throw new Error(`상태 코드 ${response.status}`);
+          }
+
+          const data = await response.json();
+
+          setCourses(data);
+        }
+        catch (err)
+        {
+          setLoadError(`불러오지 못했습니다 (${err.message})`);
+        }
+        finally
+        {
+          setLoading(false);
+        }
+      }
+      load()
+    }, []
+  );
+
+  const sumCredits = (list) => list.reduce((acc, c) => acc + c.credit, 0);
   const pickedCourses = courses.filter((c) => cart.includes(c.code));
 
   const toMinutes = (time) =>
@@ -34,6 +68,7 @@ function App()
   function handleAdd(code)
   {
     const cours = courses.find((c) => c.code === code);
+    if (!cours || cart.includes(code)) return;
     const clash = clashWith(cours);
     if (clash)
     {
@@ -46,13 +81,14 @@ function App()
         return;
       }
     setCart((prev) => [...prev, code]);
-    setShowMessage({text: `담았습니다: ${cours.title}`, kind: "ok"})
+    setShowMessage({text: `담았습니다 : ${cours.title}`, kind: "ok"})
   }
 
   function handleRemove(code)
   {
+    const cours = courses.find((c) => c.code === code);
     setCart((prev) => prev.filter((item) => item !== code));
-    setShowMessage({text: "뺐습니다", kind: "ok"});
+    setShowMessage({text: `뺐습니다 : ${cours.title}`, kind: "ok"});
   }
 
   return (
@@ -62,7 +98,7 @@ function App()
         <section className="panel courses">
           <h2>개설 과목</h2>
           <p id="countdown"></p>
-          <input id="search" placeholder="과목 이름으로 찾기" />
+          <CourseName courses={courses} setCourses={setCourses} loading={loading} setLoading={setLoading} loadError={loadError} setLoadError={setLoadError} cart={cart} setCart={setCart}/>
           <CourseTable courses={courses} cart={cart} clashWith={clashWith} onAdd={handleAdd} />
         </section>
         <CartPanel courses={courses} cart={cart} picked={pickedCourses} showMessage={showMessage} MAX_CREDIT={MAX_CREDIT} onRemove={handleRemove} />

@@ -27,7 +27,7 @@ function CourseRow({ course, cart, clashWith, onAdd })
                     </button>
                 </td>
             </tr>
-            );
+          );
         })
     }
     </tbody>
