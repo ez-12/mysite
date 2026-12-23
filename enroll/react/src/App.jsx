@@ -13,6 +13,7 @@ function App()
   const [showMessage, setShowMessage] = useState({text: "", kind: ""});
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
+  const [query, setQuery] = useState("");
 
   useEffect
   (
@@ -98,10 +99,10 @@ function App()
         <section className="panel courses">
           <h2>개설 과목</h2>
           <p id="countdown"></p>
-          <CourseName courses={courses} setCourses={setCourses} loading={loading} setLoading={setLoading} loadError={loadError} setLoadError={setLoadError} cart={cart} setCart={setCart}/>
+          <CourseName courses={courses} loading={loading} loadError={loadError}/>
           <CourseTable courses={courses} cart={cart} clashWith={clashWith} onAdd={handleAdd} />
         </section>
-        <CartPanel courses={courses} cart={cart} picked={pickedCourses} showMessage={showMessage} MAX_CREDIT={MAX_CREDIT} onRemove={handleRemove} />
+        <CartPanel picked={pickedCourses} showMessage={showMessage} onRemove={handleRemove} />
       </main>
     </>
   );

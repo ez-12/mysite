@@ -1,4 +1,4 @@
-function CourseName({courses, setCourses, loading, setLoading, loadError, setLoadError, cart, setCart})
+function CourseName()
 {
 
     return (
