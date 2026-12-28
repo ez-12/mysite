@@ -9,10 +9,11 @@ export const MAX_CREDIT = 18;
 function App()
 {
   const [courses, setCourses] = useState([]);
-  const [cart, setCart] = useState([]);
+  const [cart, setCart] = useState(() => JSON.parse(localStorage.getItem("enrollCart") ?? "[]"));
   const [showMessage, setShowMessage] = useState({text: "", kind: ""});
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
+  const [search, setSearch] = useState([]);
   const [query, setQuery] = useState("");
 
   useEffect
@@ -45,6 +46,21 @@ function App()
       }
       load()
     }, []
+  );
+
+  useEffect
+  (
+    () =>
+    {
+      const id = setTimeout
+      (
+        () =>
+        {
+          setSearch(courses.filter((c) => c.includes(query.trim())),);
+        }, 400
+      );
+      return () => clearTimeout(id);
+    }, [query]
   );
 
   const sumCredits = (list) => list.reduce((acc, c) => acc + c.credit, 0);
@@ -92,6 +108,11 @@ function App()
     setShowMessage({text: `뺐습니다 : ${cours.title}`, kind: "ok"});
   }
 
+  function handleList()
+  {
+
+  }
+
   return (
     <>
       <Header title="수강신청" />
@@ -99,8 +120,8 @@ function App()
         <section className="panel courses">
           <h2>개설 과목</h2>
           <p id="countdown"></p>
-          <CourseName courses={courses} loading={loading} loadError={loadError}/>
-          <CourseTable courses={courses} cart={cart} clashWith={clashWith} onAdd={handleAdd} />
+          <CourseName />
+          <CourseTable courses={courses} cart={cart} clashWith={clashWith} onAdd={handleAdd} loading={loading} loadError={loadError} />
         </section>
         <CartPanel picked={pickedCourses} showMessage={showMessage} onRemove={handleRemove} />
       </main>

@@ -1,10 +1,16 @@
 const isFull = (c) => c.enrolled >= c.capacity;
 
-function CourseRow({ course, cart, clashWith, onAdd })
+function CourseRow({ course, cart, clashWith, onAdd, loading })
 {
-  return (
-    <tbody id="course-body">
+   if(loading)
+   {
+    return(
+    <tbody id="course-body"><tr><td colspan="5" className="empty">과목을 불러오는 중…</td></tr></tbody>)
+   } else
     {
+    return (
+    <tbody id="course-body">
+      {
       course
       .map(
         (u) => 
@@ -13,7 +19,6 @@ function CourseRow({ course, cart, clashWith, onAdd })
             const label = inCart ? "담음" : isFull(u) ? "마감" : "담기";
             const clash = !inCart && clashWith(u);
             const tag = clash ? <span className="clash">겹침</span> : "";
-            
 
             return (
             <tr key={u.code}>
@@ -31,7 +36,8 @@ function CourseRow({ course, cart, clashWith, onAdd })
         })
     }
     </tbody>
-  );
+    );
+  }
 }
 
 export default CourseRow;
