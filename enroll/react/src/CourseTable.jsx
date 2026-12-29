@@ -1,6 +1,6 @@
 import CourseRow from "./CourseRow.jsx";
 
-function CourseTable({ courses, cart, clashWith, onAdd, loading })
+function CourseTable({ courses, cart, clashWith, onAdd, loading, loadError, shown, query })
 {
     return (
         <table>
@@ -13,14 +13,15 @@ function CourseTable({ courses, cart, clashWith, onAdd, loading })
                     <th></th>
                 </tr>
             </thead>
-
             <CourseRow
-                course={courses}
-                cart={cart}
-                clashWith={clashWith}
-                onAdd={onAdd}
-                loading={loading}
-            />
+            course={courses}
+            shown={shown}
+            cart={cart}
+            clashWith={clashWith}
+            onAdd={onAdd}
+            loading={loading}
+            loadError={loadError}
+            query={query} />
         </table>
     );
 }
