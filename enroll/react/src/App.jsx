@@ -1,8 +1,10 @@
-import Header from "./Header.jsx";
-import CourseTable from "./CourseTable.jsx";
-import CartPanel from "./CartPanel.jsx";
-import { useEffect, useRef, useState } from "react";
-import CourseName from "./CourseName.jsx";
+import Header from "./components/Header.jsx";
+import CourseTable from "./components/CourseTable.jsx";
+import CartPanel from "./components/CartPanel.jsx";
+import { useEffect, useState } from "react";
+import CourseName from "./components/CourseName.jsx";
+import { isOverlap } from "./js/time.js";
+import ApplyPanel from "./components/ApplyPanel.jsx";
 
 // 최대 신청 가능 학점
 export const MAX_CREDIT = 18;
@@ -143,19 +145,6 @@ function App()
     // 전체 과목 중 장바구니에 담긴 과목만 가져옴
     const pickedCourses = courses.filter((c) => cart.includes(c.code));
 
-    // 수업 시간을 분 단위 숫자로 변환
-    const toMinutes = (time) =>
-    {
-        const [h, m] = time.split(":").map(Number);
-        return h * 60 + m;
-    }
-
-    // 두 과목의 요일이 같고 수업 시간이 겹치는지 확인
-    const isOverlap = (a, b) =>
-        a.day === b.day &&
-        toMinutes(a.start) < toMinutes(b.end) &&
-        toMinutes(b.start) < toMinutes(a.end);
-
     // 장바구니에 담긴 과목 중 수업 시간이 겹치는 과목 찾기
     const clashWith = (course) =>
         pickedCourses
@@ -268,8 +257,10 @@ function App()
                 picked={pickedCourses}
                 showMessage={showMessage}
                 onRemove={handleRemove}
-                loading={loading}  />
+                loading={loading} />
             </main>
+            <ApplyPanel 
+            cart={cart} />
         </>
     );
 }

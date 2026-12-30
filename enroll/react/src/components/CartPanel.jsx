@@ -1,4 +1,4 @@
-import { MAX_CREDIT } from "./App.jsx";
+import { MAX_CREDIT } from "../App.jsx";
 
 function CartList({ picked, onRemove, loading })
 {
